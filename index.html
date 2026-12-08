@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Complaint Management Portal</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <h1>Citizen Complaint Portal</h1>
+    <nav>
+      <button data-tab="submit" class="on">File a complaint</button>
+      <button data-tab="track">Track a complaint</button>
+      <button data-tab="staff">Sign in</button>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+
+<section id="submit" class="tab">
+  <h2>File a complaint</h2>
+  <form id="form" novalidate>
+    <label>Category <select id="cat" required></select></label>
+    <label>What happened?
+      <textarea id="desc" rows="5" placeholder="Where is the problem, since when, and who is affected?" required></textarea>
+      <small id="count">0 / 15 minimum characters</small></label>
+    <label>Email for updates <input type="email" id="email" placeholder="you@example.com"></label>
+    <label>Photo or video <input type="file" id="media" accept="image/*,video/*"></label>
+    <label class="row"><input type="checkbox" id="anon"> Submit anonymously (you can follow up only with the tracking ID)</label>
+    <label class="row"><input type="checkbox" id="geo"> Attach my current location</label>
+    <p id="err" class="err" role="alert"></p>
+    <button class="primary">Submit complaint</button>
+  </form>
+  <div id="done" class="panel" hidden>
+    <h3>Complaint received</h3>
+    <p>Your tracking ID is <strong id="tid"></strong>. Save it to check progress.</p>
+  </div>
+</section>
+
+<section id="track" class="tab" hidden>
+  <h2>Track a complaint</h2>
+  <form id="tform" class="inline"><input id="tin" placeholder="CMP-2026-000001" required><button class="primary">Check status</button></form>
+  <p id="terr" class="err"></p>
+  <div id="tres"></div>
+</section>
+
+<section id="staff" class="tab" hidden>
+  <div id="login">
+    <h2>Sign in</h2>
+    <form id="lform" class="narrow">
+      <label>Email <input id="le" type="email" required></label>
+      <label>Password <input id="lp" type="password" required></label>
+      <p id="lerr" class="err"></p>
+      <button class="primary">Sign in</button>
+      <p class="hint">Staff demo: admin@city.gov or officer1@city.gov, password: password123</p>
+    </form>
+    <h2>New here? Create a citizen account</h2>
+    <form id="rform" class="narrow">
+      <label>Full name <input id="rn" required></label>
+      <label>Email <input id="re" type="email" required></label>
+      <label>Password (6+ characters) <input id="rp" type="password" minlength="6" required></label>
+      <p id="rerr" class="err"></p>
+      <button class="primary">Create account</button>
+    </form>
+  </div>
+  <div id="mine" hidden>
+    <div class="bar"><h2>My complaints</h2><button id="out2" class="outbtn">Sign out</button></div>
+    <div class="panel scroll"><table id="mylist"></table></div>
+  </div>
+  <div id="dash" hidden>
+    <div class="bar"><h2 id="who"></h2><button id="out">Sign out</button></div>
+    <div class="grid" id="charts">
+      <div class="panel"><h3>Complaints by status</h3><canvas id="c1"></canvas></div>
+      <div class="panel"><h3>Complaints by category</h3><canvas id="c2"></canvas></div>
+      <div class="panel wide"><h3>Complaints per month</h3><canvas id="c3"></canvas></div>
+    </div>
+    <div class="panel"><h3>Department performance</h3><div class="scroll"><table id="dept"></table></div></div>
+    <div class="panel"><h3>Complaint locations</h3><div id="map"></div></div>
+    <div class="panel">
+      <div class="bar"><h3>Complaints</h3>
+        <select id="filter"><option value="">All statuses</option><option>Submitted</option><option>In Progress</option><option>Escalated</option><option>Resolved</option><option>Closed</option><option>Rejected</option></select></div>
+      <div class="scroll"><table id="list"></table></div>
+    </div>
+  </div>
+</section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

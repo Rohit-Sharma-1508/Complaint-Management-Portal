@@ -1,0 +1,16 @@
+{
+  "name": "complaint-portal",
+  "version": "1.0.0",
+  "scripts": { "start": "node server.js" },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "better-sqlite3": "^11.0.0",
+    "express": "^4.19.2",
+    "jsonwebtoken": "^9.0.2",
+    "nodemailer": "^6.9.14",
+    "sentiment": "^5.0.2",
+    "stripe": "^16.0.0",
+    "twilio": "^5.2.0",
+    "multer": "^1.4.5-lts.1"
+  }
+}
